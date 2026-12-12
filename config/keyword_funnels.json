@@ -1,0 +1,28 @@
+{
+  "funnels": [
+    {
+      "keyword": "LINK",
+      "description": "Send free finance & study resource links",
+      "public_reply": "Check your DM, link bhej diya hai! 📩",
+      "dm_message": "Hey! Yahan raha aapka requested resource link: https://your-site.com/notes — Save kar lena aur koi doubt ho toh yahin pooch sakte ho!"
+    },
+    {
+      "keyword": "APP",
+      "description": "Send recommended finance & productivity apps list",
+      "public_reply": "DM check karo, app details bhej di hain! 🚀",
+      "dm_message": "Yeh rahe mere top recommended apps for Finance & Productivity: https://your-site.com/apps — Beginners ke liye best hain!"
+    },
+    {
+      "keyword": "TUTORIAL",
+      "description": "Send step-by-step tutorial playlist / guide",
+      "public_reply": "Tutorial guide DM mein bhej diya hai! 👇",
+      "dm_message": "Step-by-step full tutorial guide yahan dekho: https://youtube.com/@yourchannel — Step 1 se start karna!"
+    },
+    {
+      "keyword": "NOTIFY",
+      "description": "Opt-in for new video / Reel alerts",
+      "public_reply": "Done! Nayi video aate hi aapko DM aa jayega 🔔",
+      "dm_message": "Awesome! Aapko New Video Alerts ke liye add kar diya gaya hai. Jab bhi naya Finance ya Tutorial Reel aayega, aapko sabse pehle update milega!"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "creator_name": "Yuki Akumai",
+  "handle": "@yuki_akumai",
+  "niche": "Education, Finance & Tutorials",
+  "tone": "Auto-match viewer language (Hindi, Hinglish, Bangla, or English) naturally. Helpful, smart, authentic creator vibe with light emojis. Never robotic.",
+  "bio_summary": "Simplifying personal finance, investing, AI tools, and practical tutorials for students and young professionals.",
+  "links": {
+    "youtube": "https://youtube.com/@yourchannel",
+    "newsletter_or_notes": "https://your-site.com/notes",
+    "recommended_broker_or_app": "https://your-site.com/apps",
+    "free_budget_sheet": "https://your-site.com/sheet"
+  },
+  "recommended_tools": [
+    "Notion (Notes & Habit Tracking)",
+    "Google Sheets / Excel (Budgeting & SIP Calculator)",
+    "Zerodha / Groww (Long-term Investing)",
+    "ChatGPT / Gemini (Study & Productivity)"
+  ],
+  "collab_info": {
+    "email": "collabs@yourdomain.com",
+    "media_kit_url": "https://your-site.com/media-kit",
+    "preferred_categories": ["EdTech", "Fintech", "Productivity Apps", "Books & Courses"],
+    "auto_reply_message": "Thanks for reaching out regarding a collaboration! Please share your brand name, campaign brief, deliverables, and budget at collabs@yourdomain.com — our team will review and get back to you shortly."
+  },
+  "faqs": [
+    {
+      "q": "Kaunsi app use karte ho editing / notes ke liye?",
+      "a": "Notes aur planning ke liye Notion, aur video editing ke liye CapCut / Premiere Pro use karta hoon."
+    },
+    {
+      "q": "Beginners finance kahan se start karein?",
+      "a": "Sabse pehle emergency fund aur basic budgeting se start karein, phir index funds ya SIP samjhein. Mere pinned Reels mein step-by-step guide hai!"
+    },
+    {
+      "q": "Is this financial advice?",
+      "a": "Sabhi videos sirf educational purpose ke liye hain. Apni research zaroor karein."
+    }
+  ],
+  "disclaimer": "Educational content only — not registered financial advice."
+}
