@@ -97,7 +97,7 @@ async function publish(item) {
       video_url: item.mediaUrl,
       caption: item.caption || "",
     });
-    await waitReady(container.id, 30, 5000);
+    await waitReady(container.id, 90, 10000);
     const pub = await graph(`/${IG_USER_ID}/media_publish`, "POST", {
       creation_id: container.id,
     });
