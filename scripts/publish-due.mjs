@@ -49,6 +49,17 @@ async function waitReady(id, tries = 20, delayMs = 3000) {
   throw new Error(`container ${id} timed out`);
 }
 
+async function postFirstComment(mediaId, text) {
+  if (!text) return null;
+  try {
+    const c = await graph(`/${mediaId}/comments`, "POST", { message: text });
+    return c.id || null;
+  } catch (e) {
+    console.warn(`first comment failed for ${mediaId}: ${e.message}`);
+    return null;
+  }
+}
+
 async function publish(item) {
   const type = item.mediaType || "IMAGE";
 
@@ -75,6 +86,7 @@ async function publish(item) {
     const pub = await graph(`/${IG_USER_ID}/media_publish`, "POST", {
       creation_id: container.id,
     });
+    await postFirstComment(pub.id, item.firstComment);
     return { mediaId: pub.id };
   }
 
@@ -101,6 +113,7 @@ async function publish(item) {
     const pub = await graph(`/${IG_USER_ID}/media_publish`, "POST", {
       creation_id: container.id,
     });
+    await postFirstComment(pub.id, item.firstComment);
     return { mediaId: pub.id };
   }
 
@@ -115,13 +128,7 @@ async function publish(item) {
   });
 
   // First comment
-  if (item.firstComment) {
-    try {
-      await graph(`/${pub.id}/comments`, "POST", { message: item.firstComment });
-    } catch (e) {
-      console.warn(`first comment failed for ${item.id}: ${e.message}`);
-    }
-  }
+  await postFirstComment(pub.id, item.firstComment);
   return { mediaId: pub.id };
 }
 
