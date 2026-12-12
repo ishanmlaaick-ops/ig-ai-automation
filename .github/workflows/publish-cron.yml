@@ -1,0 +1,44 @@
+name: Publish due Instagram posts
+
+on:
+  schedule:
+    # every 20 minutes (UTC). Due posts have a 23h catch-up window.
+    - cron: "*/20 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-due
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Publish due posts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: node scripts/publish-due.mjs
+
+      - name: Save queue state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/queue.json
+          if git diff --cached --quiet; then
+            echo "No queue changes"
+          else
+            git commit -m "Auto: publish due posts [skip ci]"
+            git push
+          fi
