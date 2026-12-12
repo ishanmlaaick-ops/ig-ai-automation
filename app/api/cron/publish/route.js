@@ -13,12 +13,13 @@ export async function GET(request) {
 
   const queue = getQueue();
   const now = Date.now();
+  const twentyThreeHoursAgo = now - 23 * 60 * 60 * 1000;
   const results = [];
 
   for (const item of queue) {
     if (item.status !== "pending") continue;
     const dueMs = new Date(item.scheduledAt).getTime();
-    if (Number.isNaN(dueMs) || dueMs > now) continue;
+    if (Number.isNaN(dueMs) || dueMs > now || dueMs < twentyThreeHoursAgo) continue;
 
     try {
       const published = await publishInstagramPost({
