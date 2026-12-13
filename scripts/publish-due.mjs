@@ -104,17 +104,34 @@ async function publish(item) {
   }
 
   if (type === "REELS" || /\.(mp4|mov)(\?|$)/i.test(item.mediaUrl || "")) {
-    const container = await graph(`/${IG_USER_ID}/media`, "POST", {
+    const payload = {
       media_type: "REELS",
       video_url: item.mediaUrl,
       caption: item.caption || "",
-    });
+    };
+    if (item.isTrialReel) {
+      payload.trial_params = {
+        graduation_strategy: item.trialStrategy || "SS_PERFORMANCE",
+      };
+    }
+    const container = await graph(`/${IG_USER_ID}/media`, "POST", payload);
     await waitReady(container.id, 90, 10000);
     const pub = await graph(`/${IG_USER_ID}/media_publish`, "POST", {
       creation_id: container.id,
     });
     await postFirstComment(pub.id, item.firstComment);
-    return { mediaId: pub.id };
+    let isSharedToFeed = null;
+    try {
+      const info = await graph(`/${pub.id}?fields=id,is_shared_to_feed,permalink`);
+      isSharedToFeed = info.is_shared_to_feed ?? null;
+    } catch {
+      // Optional verification field
+    }
+    return {
+      mediaId: pub.id,
+      isTrialReel: Boolean(item.isTrialReel),
+      isSharedToFeed,
+    };
   }
 
   // Default: single image
@@ -146,7 +163,13 @@ async function main() {
     if (dueMs > now || dueMs < windowStart) continue;
 
     if (process.env.DRY_RUN === "1") {
-      results.push({ id: item.id, due: item.scheduledAt, would: item.mediaType });
+      results.push({
+        id: item.id,
+        due: item.scheduledAt,
+        would: item.mediaType,
+        isTrialReel: Boolean(item.isTrialReel),
+        trialStrategy: item.trialStrategy || null,
+      });
       continue;
     }
 
@@ -155,9 +178,19 @@ async function main() {
       item.status = "published";
       item.publishedMediaId = out.mediaId;
       item.publishedAt = new Date().toISOString();
+      if (item.isTrialReel) {
+        item.publishedAsTrialReel = out.isSharedToFeed === false;
+        item.isSharedToFeed = out.isSharedToFeed;
+      }
       delete item.lastError;
       changed = true;
-      results.push({ id: item.id, status: "published", mediaId: out.mediaId });
+      results.push({
+        id: item.id,
+        status: "published",
+        mediaId: out.mediaId,
+        isTrialReel: Boolean(item.isTrialReel),
+        isSharedToFeed: out.isSharedToFeed ?? null,
+      });
     } catch (err) {
       item.attempts = (item.attempts || 0) + 1;
       item.lastError = err.message;
